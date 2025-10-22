@@ -1,0 +1,527 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: NanumMyeongjo;
+
+}
+
+.page-container {
+    width: 100%;
+    min-height: 100vh;
+
+}
+
+/* header */
+
+.header {
+    width: 100%;
+    height: 8vh;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    padding: 0px;
+    background: #eeeeee;
+    opacity: 95%;
+    border-bottom: 1px solid #c6c6c6;
+
+}
+
+.logo-head {
+    position: absolute;
+    left: 41%;
+    display: flex;
+    align-items: center;
+
+}
+
+.logo-head h1 {
+    font-family: Kantumruy Pro;
+    font-size: 25px;
+    font-weight: normal;
+
+}
+
+.logo-head img {
+    width: 8vh;
+    height: 8vh;
+
+}
+
+/* side navigation bar */
+
+.side-nav {
+    width: 0;
+    height: 100%;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background: #c6c6c6;
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+
+}
+
+.side-nav a {
+    padding: 8px 8px 8px 32px;
+    font-size: 25px;
+    line-height: 45px;
+    text-decoration: none;
+    display: block;
+    transition: 0.3s;
+    color: black;
+    
+}
+
+.side-nav a:hover {
+    color: #767676;
+
+}
+
+.side-nav .side-cls {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+}
+
+.side-nav .side-cls img {
+    width: 50px;
+
+}
+
+.side-btn {
+    cursor: pointer;
+    color: #6e6e6e;
+    margin: 10px 0 0 20px;
+    border: none;
+
+}
+
+.side-btn img {
+    width: 50px;
+
+}
+
+/* footer */
+
+.footer {
+    width: 100%;
+    margin: 30px 0;
+    border-top: 1px solid #c6c6c6;
+
+}
+
+.foot-body {
+    padding: 30px 100px;
+    line-height: 30px;
+
+}
+
+.foot-body h4{
+    font-size: 20px;
+    margin-bottom: 10px;
+
+}
+
+.foot-body a {
+    text-decoration: none;
+    color: black;
+
+}
+
+/* home page */
+
+.home-image img {
+    width: 100%;
+    height: 92vh;
+
+}
+
+.btm-sec {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+
+}
+
+#block1 {
+    width: 45%;
+    margin: 10px;
+    text-align: center;
+
+}
+
+#block1 h2{
+    margin-bottom: 10px;
+    font-size: 35px;
+
+}
+
+#block1 img {
+    border: 1px solid #c7c7c7;
+    border-radius: 4px;
+    width: 500px;
+
+}
+
+#block2 {
+    width: 50%;
+    margin: 10px;
+    text-align: center;
+
+}
+
+#block2 h2 {
+    font-size: 35px;
+
+}
+
+#block2 img {
+    width: 500px;
+
+}
+
+/* About Page */
+
+.abt-body {
+    left: 0%;
+    align-items: center;
+    margin-top: 40px;
+    text-align: center;
+
+}
+
+.abt-body h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+
+}
+
+.abt-body p {
+    font-size: 25px;
+    margin-left: 15%;
+    margin-right: 15%;
+
+}
+
+.abt-body img {
+    width: 15vh;
+
+}
+
+/* Products Page*/
+
+.products {
+    margin: 40px 50px;
+
+}
+
+.products h1 {
+    text-align: center;
+    font-size: 50px;
+    margin-bottom: 50px;
+
+}
+
+.pro-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+}
+
+.pro-1 {
+    width: 23%;
+    min-width: 250px;
+    padding: 10px 12px;
+    border: 1px solid #c7c7c7;
+    cursor: pointer;
+    margin-top: 20px;
+    border-radius: 4px;
+
+}
+
+.pro-1 img {
+    width: 100%;
+
+}
+
+.pro-1 .p-desc {
+    display: flex;
+    text-align: start;
+    padding: 10px 10px;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+#pro-nav {
+    text-align: center;
+
+}
+
+#pro-nav a {
+    text-decoration: none;  
+    padding: 10px 7px;
+    color: rgb(0, 0, 0);
+    font-weight: 700;
+
+}
+
+#pro-nav a:hover {
+    border-bottom: 1px solid black;
+
+}
+
+/* Single Product Page */
+
+#spro {
+    display: flex;
+    padding: 50px;
+
+}
+
+#spro .spro-img {
+    width: 40%;
+    margin-right: 50px;
+
+}
+
+.spro-img img {
+    width: 100%;
+    border: 1px solid #c7c7c7;
+    border-radius: 4px;
+
+}
+
+.spro-img-sec {
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.spro-img-sec-col {
+    flex-basis: 24%;
+    cursor: pointer;
+
+}
+
+#spro .spro-det {
+    width: 50%;
+    padding-top: 30px;
+
+
+}
+
+#spro .spro-det h3 {
+    padding-bottom: 10px;
+    font-size: 24px;
+    font-weight: 100;
+    margin-bottom: 5px;
+
+}
+
+#spro .spro-det h2 {
+    padding-bottom: 10px;
+    font-size: 28px;
+    margin-bottom: 20px;
+
+}
+
+#spro .spro-det select {
+    display: block;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    border: 1px solid #c7c7c7;
+    border-radius: 5px;
+    cursor: pointer;
+
+}
+
+#spro .spro-det input {
+    width: 50px;
+    height: 47px;
+    border: 1px solid #c7c7c7;
+    border-radius: 5px;
+    padding-left: 10px;
+    font-size: 16px;
+    margin-right: 10px;
+
+}
+
+#spro .spro-det button {
+    background: none;
+    border: 1px solid #c7c7c7;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.5s ease;
+    font-weight: 600;
+
+}
+
+#spro .spro-det button:hover {
+    background: #e7e7e7;
+
+}
+
+#spro .spro-det h4 {
+    margin-top: 32px;
+    margin-bottom: 10px;
+    font-size: 18px;
+
+}
+
+#spro .spro-det span {
+    line-height: 30px;
+
+}
+
+/* Profile Login Page */
+
+.prof-body {
+    left: 0%;
+    align-items: center;
+    margin-top: 40px;
+    text-align: center;
+
+}
+
+.prof-body h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+
+}
+
+#prof-log {
+    left: 40%;
+    padding: 0 500px;
+    text-align: start;
+    align-items: start;
+
+}
+
+#prof-log h3 {
+    font-size: 25px;
+    margin-bottom: 20px;
+
+}
+
+#prof-log input {
+    display: flex;
+    border: none;
+    border-bottom: 1px solid #c7c7c7;
+    font-size: 15px;
+
+}
+
+#prof-log input:focus {
+    outline: none;
+
+}
+
+#prof-log button {
+    background: none;
+    border: 1px solid #c7c7c7;
+    border-radius: 4px;
+    padding: 5px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.5s ease;
+    font-weight: 600;
+
+}
+
+#prof-log button:hover {
+    background: #e7e7e7;
+
+}
+
+.prof-body img {
+    margin-top: 75px;
+    width: 15vh;
+
+}
+
+/* Contact Us Page */
+
+.cont-body {
+    left: 0%;
+    align-items: center;
+    margin-top: 40px;
+    text-align: center;
+
+}
+
+.cont-body h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+
+}
+
+#cont-form {
+    left: 40%;
+    padding: 0 30%;
+    text-align: start;
+    align-items: start;
+
+}
+
+#cont-form label {
+    font-size: 20px;
+
+}
+
+#cont-form input {
+    border: 1px solid #c7c7c7;
+    border-radius: 5px;
+    padding: 10px;
+    width: 75%;
+    font-size: 15px;
+
+}
+
+.cont-body #cont-rsn {
+    height: 10vh;
+
+}
+
+#cont-form input:focus {
+    outline: none;
+
+}
+
+.cont-inp {
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.cont-body button {
+    background: none;
+    border: 1px solid #c7c7c7;
+    border-radius: 4px;
+    padding: 5px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.5s ease;
+    font-weight: 600;
+    margin-top: 30px;
+
+}
+
+.cont-body button:hover {
+    background: #e7e7e7;
+
+}
+
+.cont-body img {
+    margin-top: 75px;
+    width: 15vh;
+
+}
