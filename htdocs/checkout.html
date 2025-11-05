@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>T.F.K. - Checkout</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <link href="css/master.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+  <div class="page-container">
+
+    <div class="header">
+      <div class="logo-head">
+          <h1>Tees For</h1>
+              <a href="index.html"><img src="images/Logo Transparent.png" alt="TFK Logo"></a> 
+          <h1>Kindness</h1>
+      </div>
+
+      <div id="sidebar" class="side-nav">
+          <a href="javascript:void(0)" class="side-cls" onclick="closeNav()"><img src="./images/close-icon.png" alt="Close"></a>
+          <a href="products.html">Shop</a>
+          <a href="about.html">About Us</a>
+          <a href="profile.html">Profile</a>
+          <a href="contact.html">Contact Us</a>
+      </div>
+
+      <button class="side-btn" onclick="openNav()"><img src="./images/menu-icon.png" alt="Menu"></button>
+    </div>
+
+    <main class="checkout-page">
+      <h1>Checkout</h1>
+
+      <section class="checkout-content">
+        <div class="checkout-items" id="ck-list"></div>
+
+        <aside class="checkout-summary" id="ck-summary">
+          <div class="summary-box"></div>
+          <button class="cart-checkout checkout-continue" id="ck-continue">Continue to shipping</button>
+        </aside>
+      </section>
+    </main>
+
+    <div class="footer">
+      <div class="foot-body">
+          <h4>T.F.K.</h4>
+          <a href="products.html">Shop</a><br>
+          <a href="about.html">About Us</a><br>
+          <a href="contact.html">Contact Us</a><br>
+          <a href="profile.html">Profile</a><br>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+  <script>
+  (function(){
+    const { $, $$, money, getCart, setQty, removeItem, fillSummary } = window.TFKCheckout;
+
+    function render(){
+      const list = $("#ck-list");
+      const cart = getCart();
+      if (!list) return;
+
+      if (!cart.length){
+        list.innerHTML = '<p class="checkout-empty">Your cart is empty. <a href="products.html">Continue shopping</a>.</p>';
+        const btn = $("#ck-continue"); if (btn) btn.disabled = true;
+      } else {
+        list.innerHTML = "";
+        cart.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "checkout-item";
+          row.innerHTML = `
+            <img src="${item.image || ""}" alt="">
+            <div class="ck-line">
+              <div class="ck-title">${item.name || ""}</div>
+              <div class="ck-meta">${item.size ? "Size: " + item.size + " · " : ""}${money(item.price)}</div>
+              <div class="qty ck-qty">
+                <button class="dec" aria-label="Decrease">−</button>
+                <input class="qty-input" type="number" min="1" value="${item.qty || 1}"/>
+                <button class="inc" aria-label="Increase">+</button>
+                <button class="remove" title="Remove">🗑️</button>
+              </div>
+            </div>
+            <div class="ck-line ck-price">${money((item.price||0) * (item.qty||1))}</div>
+          `;
+          row.querySelector(".inc").addEventListener("click", () => { setQty(item.id, (item.qty||1) + 1); render(); });
+          row.querySelector(".dec").addEventListener("click", () => { setQty(item.id, (item.qty||1) - 1); render(); });
+          row.querySelector(".qty-input").addEventListener("change", e => { setQty(item.id, parseInt(e.target.value,10)||1); render(); });
+          row.querySelector(".remove").addEventListener("click", () => { removeItem(item.id); render(); });
+          list.appendChild(row);
+        });
+        const btn = $("#ck-continue"); if (btn) btn.disabled = false;
+      }
+      fillSummary($("#ck-summary"));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      render();
+      const btn = document.getElementById("ck-continue");
+      if (btn) btn.addEventListener("click", () => { window.location.href = "shipping.html"; });
+    });
+  })();
+  </script>
+</body>
+</html>
