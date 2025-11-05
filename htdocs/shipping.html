@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>T.F.K. - Shipping</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <link href="css/master.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+  <div class="page-container">
+    <div class="header">
+      <div class="logo-head">
+          <h1>Tees For</h1>
+          <a href="index.html"><img src="images/Logo Transparent.png" alt="TFK Logo"></a>
+          <h1>Kindness</h1>
+      </div>
+      <div id="sidebar" class="side-nav">
+          <a href="javascript:void(0)" class="side-cls" onclick="closeNav()"><img src="./images/close-icon.png" alt="Close"></a>
+          <a href="products.html">Shop</a>
+          <a href="about.html">About Us</a>
+          <a href="profile.html">Profile</a>
+          <a href="contact.html">Contact Us</a>
+      </div>
+      <button class="side-btn" onclick="openNav()"><img src="./images/menu-icon.png" alt="Menu"></button>
+    </div>
+
+    <main class="checkout-page">
+      <h1>Shipping</h1>
+
+      <section class="checkout-content">
+        <div>
+          <form class="shipping-form" id="ship-form" novalidate>
+            <div class="form-card">
+              <h3>Contact</h3>
+              <div class="form-grid full">
+                <label> Email*
+                  <input type="email" name="email" required placeholder="you@example.com"/>
+                </label>
+                <label class="checkbox">
+                  <input type="checkbox" name="newsletter" checked/> Notify me by email
+                </label>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h3>Shipping address</h3>
+              <div class="form-grid">
+                <label> First name*
+                  <input type="text" name="first_name" required/>
+                </label>
+                <label> Last name*
+                  <input type="text" name="last_name" required/>
+                </label>
+              </div>
+              <div class="form-grid full">
+                <label> Address line 1*
+                  <input type="text" name="address1" required/>
+                </label>
+                <label> Address line 2
+                  <input type="text" name="address2"/>
+                </label>
+              </div>
+              <div class="form-grid">
+                <label> City*
+                  <input type="text" name="city" required/>
+                </label>
+                <label> State/Province*
+                  <input type="text" name="region" required/>
+                </label>
+                <label> ZIP/Postal code*
+                  <input type="text" name="postal" required/>
+                </label>
+                <label> Country*
+                  <select name="country" required>
+                    <option value="">Select</option>
+                    <option value="US" selected>United States</option>
+                    <option value="ES">Spain</option>
+                    <option value="CA">Canada</option>
+                    <option value="GB">United Kingdom</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <fieldset class="form-card ship-methods">
+              <legend>Delivery options</legend>
+              <label class="ship-method">
+                <div><input type="radio" name="rate" value="0|Standard (5-8 days)" checked/> Standard (5-8 days)</div>
+                <span class="price">$0.00</span>
+              </label>
+              <label class="ship-method">
+                <div><input type="radio" name="rate" value="8.99|Expedited (2-3 days)"/> Expedited (2-3 days)</div>
+                <span class="price">$8.99</span>
+              </label>
+              <label class="ship-method">
+                <div><input type="radio" name="rate" value="24|Express (1-2 days)"/> Express (1-2 days)</div>
+                <span class="price">$24.00</span>
+              </label>
+            </fieldset>
+
+            <div class="form-actions">
+              <a class="btn btn-secondary" href="checkout.html">Back</a>
+              <button class="btn btn-primary" id="ship-continue" type="submit">Continue to payment</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="checkout-summary" id="ship-summary">
+          <div class="summary-box"></div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="footer">
+      <div class="foot-body">
+          <h4>T.F.K.</h4>
+          <a href="products.html">Shop</a><br>
+          <a href="about.html">About Us</a><br>
+          <a href="contact.html">Contact Us</a><br>
+          <a href="profile.html">Profile</a><br>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+  <script>
+  (function(){
+    const { $, getShip, setShip, fillSummary } = window.TFKCheckout;
+    function load(){
+      const saved = getShip();
+      const form = $("#ship-form");
+      Array.from(form.elements).forEach(el => {
+        if (!el.name) return;
+        if (el.type === "radio"){
+          if (saved.rate_label && el.value.endsWith(saved.rate_label)) el.checked = true;
+        } else if (saved[el.name] !== undefined){
+          if (el.type === "checkbox") el.checked = !!saved[el.name];
+          else el.value = saved[el.name];
+        }
+      });
+      fillSummary($("#ship-summary"));
+    }
+    function onSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = {};
+      let valid = true;
+      Array.from(form.elements).forEach(el => {
+        if (!el.name) return;
+        if (el.type === "radio"){
+          if (el.checked){
+            const [amount,label] = el.value.split("|");
+            data.rate_amount = parseFloat(amount);
+            data.rate_label = label;
+          }
+        } else if (el.type === "checkbox"){
+          data[el.name] = el.checked;
+        } else {
+          data[el.name] = el.value.trim();
+          if (el.required && !data[el.name]) valid = false;
+        }
+      });
+      if (!data.rate_label){ data.rate_label = "Standard (5-8 days)"; data.rate_amount = 0; }
+      if (!valid){ alert("Please complete the required fields."); return; }
+      setShip(data);
+      window.location.href = "payment.html";
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      load();
+      $("#ship-form").addEventListener("submit", onSubmit);
+    });
+  })();
+  </script>
+</body>
+</html>

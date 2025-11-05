@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>T.F.K. - Payment</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <link href="css/master.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+  <div class="page-container">
+    <div class="header">
+      <div class="logo-head">
+          <h1>Tees For</h1>
+          <a href="index.html"><img src="images/Logo Transparent.png" alt="TFK Logo"></a>
+          <h1>Kindness</h1>
+      </div>
+      <div id="sidebar" class="side-nav">
+          <a href="javascript:void(0)" class="side-cls" onclick="closeNav()"><img src="./images/close-icon.png" alt="Close"></a>
+          <a href="products.html">Shop</a>
+          <a href="about.html">About Us</a>
+          <a href="profile.html">Profile</a>
+          <a href="contact.html">Contact Us</a>
+      </div>
+      <button class="side-btn" onclick="openNav()"><img src="./images/menu-icon.png" alt="Menu"></button>
+    </div>
+
+    <main class="checkout-page">
+      <h1>Payment</h1>
+
+      <section class="checkout-content">
+        <div>
+          <form class="payment-form" id="pay-form" novalidate>
+            <div class="form-card">
+              <h3>Ship to</h3>
+              <p id="ship-to" style="margin:0 0 4px 0;"></p>
+              <a href="shipping.html" class="btn btn-secondary" style="padding:8px 12px; font-weight:600;">Edit</a>
+            </div>
+
+            <div class="form-card">
+              <h3>Card details</h3>
+              <div class="form-grid">
+                <label> Name on card*
+                  <input type="text" name="card_name" required/>
+                </label>
+                <label> Card number* (demo)
+                  <input type="text" name="card_number" inputmode="numeric" autocomplete="cc-number" required placeholder="4242 4242 4242 4242"/>
+                </label>
+                <label> Expiry (MM/YY)*
+                  <input type="text" name="exp" inputmode="numeric" required placeholder="12/34"/>
+                </label>
+                <label> CVC*
+                  <input type="text" name="cvc" inputmode="numeric" required placeholder="123"/>
+                </label>
+                <label class="checkbox">
+                  <input type="checkbox" name="billing_same" checked/> Billing same as shipping
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <a class="btn btn-secondary" href="shipping.html">Back</a>
+              <button class="btn btn-primary" id="place-order" type="submit">Place order</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="checkout-summary" id="pay-summary">
+          <div class="summary-box"></div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="footer">
+      <div class="foot-body">
+          <h4>T.F.K.</h4>
+          <a href="products.html">Shop</a><br>
+          <a href="about.html">About Us</a><br>
+          <a href="contact.html">Contact Us</a><br>
+          <a href="profile.html">Profile</a><br>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+  <script>
+  (function(){
+    const { $, getShip, fillSummary } = window.TFKCheckout;
+    function load(){
+      const ship = getShip();
+      const line = ship.address1 ? `${ship.first_name||""} ${ship.last_name||""}, ${ship.address1}${ship.address2? ", "+ship.address2:""}, ${ship.city||""}, ${ship.region||""} ${ship.postal||""} (${ship.country||""})` : "No address set";
+      $("#ship-to").textContent = line;
+      fillSummary($("#pay-summary"));
+    }
+    function onSubmit(e){
+      e.preventDefault();
+      alert("Order placed (demo). Thank you!");
+      try { localStorage.removeItem("tfk_cart_v1"); } catch {}
+      window.location.href = "index.html";
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      load();
+      $("#pay-form").addEventListener("submit", onSubmit);
+    });
+  })();
+  </script>
+</body>
+</html>
